@@ -93,7 +93,6 @@ func pdfDateTime(date time.Time) (string, error) {
 	return pdfString(dateString)
 }
 
-
 func leftPad(s string, padStr string, pLen int) string {
 	if pLen <= 0 {
 		return s

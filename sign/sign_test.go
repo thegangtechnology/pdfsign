@@ -22,13 +22,13 @@ import (
 
 	"github.com/digitorus/pdf"
 	"github.com/digitorus/pdfsign"
+	"github.com/digitorus/pdfsign/internal/membuf"
 	"github.com/digitorus/pdfsign/internal/testpki"
 	"github.com/digitorus/pdfsign/revocation"
 	"github.com/digitorus/pdfsign/sign"
 	"github.com/digitorus/pdfsign/verify"
 	"github.com/digitorus/pkcs7"
 	"github.com/digitorus/timestamp"
-	"github.com/mattetti/filebuffer"
 )
 
 func verifySignedFile(t *testing.T, tmpfile *os.File, originalFileName string) {
@@ -428,7 +428,7 @@ func BenchmarkSignPDF(b *testing.B) {
 		b.Fatalf("%s", err.Error())
 	}
 
-	inputFile := filebuffer.New(data)
+	inputFile := membuf.New(data)
 	size := int64(len(data))
 
 	rdr, err := pdf.NewReader(inputFile, size)

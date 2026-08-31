@@ -25,17 +25,17 @@ func TestValidateKeyUsage(t *testing.T) {
 			name:        "Valid document signing certificate",
 			keyUsage:    x509.KeyUsageDigitalSignature,
 			extKeyUsage: nil, unknownEKU: true, // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
-			options:     DefaultVerifyOptions(),
-			expectKU:    true,
-			expectEKU:   true,
+			options:   DefaultVerifyOptions(),
+			expectKU:  true,
+			expectEKU: true,
 		},
 		{
 			name:        "Valid with non-repudiation",
 			keyUsage:    x509.KeyUsageDigitalSignature | x509.KeyUsageContentCommitment,
 			extKeyUsage: nil, unknownEKU: true, // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
-			options:     DefaultVerifyOptions(),
-			expectKU:    true,
-			expectEKU:   true,
+			options:   DefaultVerifyOptions(),
+			expectKU:  true,
+			expectEKU: true,
 		},
 		{
 			name:        "Email protection EKU (allowed alternative)",
@@ -59,10 +59,10 @@ func TestValidateKeyUsage(t *testing.T) {
 			name:        "Missing digital signature KU",
 			keyUsage:    x509.KeyUsageKeyEncipherment,
 			extKeyUsage: nil, unknownEKU: true, // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
-			options:     DefaultVerifyOptions(),
-			expectKU:    false,
-			expectEKU:   true,
-			kuError:     "certificate does not have Digital Signature key usage",
+			options:   DefaultVerifyOptions(),
+			expectKU:  false,
+			expectEKU: true,
+			kuError:   "certificate does not have Digital Signature key usage",
 		},
 		{
 			name:        "ExtKeyUsageAny (no longer allowed by default)",
@@ -106,8 +106,8 @@ func TestValidateKeyUsage(t *testing.T) {
 		},
 		{
 			name:        "Required non-repudiation - missing",
-			keyUsage:    x509.KeyUsageDigitalSignature,            // Missing ContentCommitment
-			extKeyUsage: nil, unknownEKU: true, // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
+			keyUsage:    x509.KeyUsageDigitalSignature, // Missing ContentCommitment
+			extKeyUsage: nil, unknownEKU: true,         // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
 			options: &VerifyOptions{
 				RequiredEKUs:              []x509.ExtKeyUsage{documentSigningEKU},
 				AllowedEKUs:               []x509.ExtKeyUsage{},
@@ -120,8 +120,8 @@ func TestValidateKeyUsage(t *testing.T) {
 		},
 		{
 			name:        "Both digital signature and non-repudiation missing",
-			keyUsage:    x509.KeyUsageKeyEncipherment,             // Missing both
-			extKeyUsage: nil, unknownEKU: true, // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
+			keyUsage:    x509.KeyUsageKeyEncipherment, // Missing both
+			extKeyUsage: nil, unknownEKU: true,        // Document Signing EKU (parses into UnknownExtKeyUsage, not ExtKeyUsage)
 			options: &VerifyOptions{
 				RequiredEKUs:              []x509.ExtKeyUsage{documentSigningEKU},
 				AllowedEKUs:               []x509.ExtKeyUsage{},

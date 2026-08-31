@@ -4,13 +4,13 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/mattetti/filebuffer"
+	"github.com/digitorus/pdfsign/internal/membuf"
 )
 
 func TestWriteIncrXrefTable(t *testing.T) {
 	// Test setup
 	context := &SignContext{
-		OutputBuffer: &filebuffer.Buffer{
+		OutputBuffer: &membuf.Buffer{
 			Buff: new(bytes.Buffer),
 		},
 		lastXrefID: 100,

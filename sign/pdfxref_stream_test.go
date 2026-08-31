@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/digitorus/pdf"
-	"github.com/mattetti/filebuffer"
+	"github.com/digitorus/pdfsign/internal/membuf"
 )
 
 func TestWriteXrefStreamLine(t *testing.T) {
@@ -196,7 +196,7 @@ func TestWriteXrefStream(t *testing.T) {
 		t.Fatalf("Failed to create PDF reader: %v", err)
 	}
 
-	outputBuf := &filebuffer.Buffer{
+	outputBuf := &membuf.Buffer{
 		Buff: new(bytes.Buffer),
 	}
 	context := &SignContext{

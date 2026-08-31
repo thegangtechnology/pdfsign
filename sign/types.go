@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/digitorus/pdf"
+	"github.com/digitorus/pdfsign/internal/membuf"
 	"github.com/digitorus/pdfsign/revocation"
 	"github.com/digitorus/pkcs7"
-	"github.com/mattetti/filebuffer"
 )
 
 type CatalogData struct {
@@ -156,7 +156,7 @@ type SignDataSignatureInfo struct {
 type SignContext struct {
 	InputFile              io.ReadSeeker
 	OutputFile             io.Writer
-	OutputBuffer           *filebuffer.Buffer
+	OutputBuffer           *membuf.Buffer
 	SignData               SignData
 	CatalogData            CatalogData
 	VisualSignData         VisualSignData
