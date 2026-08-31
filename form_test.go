@@ -72,9 +72,7 @@ func TestForm_Lifecycle(t *testing.T) {
 	}
 
 	// 4. Re-open and Verify
-	// We need to write to a temp file to re-open with OpenFile (which takes path)
-	// Or we can use filebuffer logic if exposed? OpenFile takes string path.
-	// So write to temp file.
+	// OpenFile takes a path, so round-trip through a temp file.
 	tmpDir := t.TempDir()
 	outPath := filepath.Join(tmpDir, "signed_form.pdf")
 	if err := os.WriteFile(outPath, output.Bytes(), 0644); err != nil {

@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/digitorus/pdf"
-	"github.com/mattetti/filebuffer"
+	"github.com/digitorus/pdfsign/internal/membuf"
 )
 
 func TestGetLastObjectIDFromXref(t *testing.T) {
@@ -66,7 +66,7 @@ func TestGetLastObjectIDFromXref(t *testing.T) {
 }
 
 func TestAddObject(t *testing.T) {
-	outputBuf := &filebuffer.Buffer{
+	outputBuf := &membuf.Buffer{
 		Buff: new(bytes.Buffer),
 	}
 	context := &SignContext{
@@ -129,7 +129,7 @@ func TestAddObject(t *testing.T) {
 
 func TestUpdateObject(t *testing.T) {
 	context := &SignContext{
-		OutputBuffer: &filebuffer.Buffer{
+		OutputBuffer: &membuf.Buffer{
 			Buff: new(bytes.Buffer),
 		},
 		lastXrefID: 10,
@@ -187,7 +187,7 @@ func TestUpdateObject(t *testing.T) {
 
 func TestWriteObject(t *testing.T) {
 	context := &SignContext{
-		OutputBuffer: &filebuffer.Buffer{
+		OutputBuffer: &membuf.Buffer{
 			Buff: new(bytes.Buffer),
 		},
 	}
@@ -235,7 +235,7 @@ func TestWriteObject(t *testing.T) {
 // TestWriteIncrXrefTable tests the writeIncrXref function with a table xref type.
 func TestWriteXrefTypeTable(t *testing.T) {
 	context := &SignContext{
-		OutputBuffer: &filebuffer.Buffer{
+		OutputBuffer: &membuf.Buffer{
 			Buff: new(bytes.Buffer),
 		},
 		newXrefEntries: []xrefEntry{
@@ -267,7 +267,7 @@ func TestWriteXrefTypeTable(t *testing.T) {
 // TestWriteIncrXrefTable tests the writeIncrXref function with a xref stream type.
 func TestWriteXrefTypeStream(t *testing.T) {
 	context := &SignContext{
-		OutputBuffer: &filebuffer.Buffer{
+		OutputBuffer: &membuf.Buffer{
 			Buff: new(bytes.Buffer),
 		},
 		newXrefEntries: []xrefEntry{

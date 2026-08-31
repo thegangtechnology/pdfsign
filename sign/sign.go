@@ -19,7 +19,7 @@ import (
 	"github.com/digitorus/pdf"
 	"github.com/digitorus/pkcs7"
 
-	"github.com/mattetti/filebuffer"
+	"github.com/digitorus/pdfsign/internal/membuf"
 )
 
 var errSignatureTooLong = fmt.Errorf("signature too long")
@@ -288,7 +288,7 @@ func ensureContext(ctx stdcontext.Context) stdcontext.Context {
 }
 
 func (context *SignContext) resetContext() {
-	context.OutputBuffer = filebuffer.New([]byte{})
+	context.OutputBuffer = membuf.New([]byte{})
 	context.lastXrefID = 0
 	context.newXrefEntries = nil
 	context.updatedXrefEntries = nil
